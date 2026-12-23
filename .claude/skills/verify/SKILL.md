@@ -1,0 +1,21 @@
+---
+name: verify
+description: Verify a code change or feature against real acceptance criteria using repository-native tests, runtime checks and end-to-end evidence. Use before declaring work done or when asked to verify.
+---
+
+# Verify end to end
+
+1. Read docs/VERIFICATION.md and any scoped repository instructions. Inspect manifests, CI workflows, test configuration and documented local services. Confirm which checks are safe and available.
+2. Define an acceptance matrix: requirement, expected observation, check to run, result. Include normal use, failure paths and relevant boundaries.
+3. Run the smallest relevant static checks and unit/integration tests first. Use repository-supported commands; capture commands, exit codes and meaningful output.
+4. If the feature has a UI, start the documented local or test service and exercise the affected flow using an available browser or simulator. Check loading, success, error and empty states as applicable. If it is an API, exercise real endpoints with safe fixtures and verify status and payload.
+5. For data or ML changes, verify schema, dataset split/leakage boundaries, reproducibility, behavior on representative fixtures and any defined quality metric. Avoid exporting private data.
+6. Fix failures caused by the change and rerun the affected checks. Diagnose unrelated or pre-existing failures separately; do not relax assertions simply to pass.
+7. Stop owned test processes and remove only temporary resources created during verification. Never run destructive tests against production.
+
+## Report
+| Check | Command or method | Outcome | Evidence |
+| --- | --- | --- | --- |
+| ... | ... | PASS / FAIL / NOT RUN | ... |
+
+Include limitations and required manual checks. A skipped, missing or blocked check is NOT RUN, never PASS.

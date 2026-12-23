@@ -1,0 +1,15 @@
+---
+name: optimize
+description: Improve a measurable performance, latency, resource or CI metric while preserving behavior and quality. Use when asked to optimize or hit a performance target.
+---
+
+# Measure, improve, verify
+
+- Specify the target metric, measurement method, representative workload, constraints and baseline. If undefined, propose a measurable target.
+- Measure repeatedly under comparable conditions. Record sample size, environment, warm-up/cache state and versions when relevant.
+- Profile to find bottlenecks. Prioritize interventions supported by data, not intuition alone.
+- Make one coherent improvement at a time; preserve correctness, accessibility, security and compatibility.
+- Repeat measurements using the same workload and run regression verification.
+- Compare before and after with absolute and relative change. Distinguish measured improvement from noisy or inconclusive results. Stop at the budget or target; report remaining bottlenecks.
+
+Do not change production configuration or collect sensitive telemetry without explicit authorization.
