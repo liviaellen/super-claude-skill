@@ -1,0 +1,9 @@
+{
+  "name": "super-claude-skill",
+  "version": "0.1.0",
+  "description": "Unofficial Claude Code workflow skills inspired by Boris Cherny's thread",
+  "bin": { "super-claude-skill": "bin/cli.js" },
+  "files": ["bin", ".claude/skills", "docs", "routines", "CLAUDE.md"],
+  "engines": { "node": ">=18.17" },
+  "repository": { "type": "git", "url": "git+https://github.com/liviaellen/super-claude-skill.git" }
+}

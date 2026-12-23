@@ -8,7 +8,16 @@ This is a community implementation, not an official Anthropic product or a skill
 
 ## Quick start
 
-Copy the `.claude/skills/` directory into your repository. From this kit's root:
+From your project's root:
+
+```bash
+npx github:liviaellen/super-claude-skill --dry-run
+npx github:liviaellen/super-claude-skill
+```
+
+Add `--global` to install only the skills into `~/.claude/skills`. Requires Node 18.17 or newer.
+
+Or, from a clone of this repo, use the Python installer:
 
 ```bash
 python3 scripts/install.py /absolute/path/to/your/repo --dry-run
