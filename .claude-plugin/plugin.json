@@ -1,7 +1,7 @@
 {
   "name": "super-claude",
-  "version": "0.1.0",
-  "description": "Unofficial Claude Code workflow skills inspired by Boris Cherny's thread",
+  "version": "0.1.1",
+  "description": "Claude Code workflow skills inspired by Boris Cherny's thread",
   "author": { "name": "liviaellen" },
   "repository": "https://github.com/liviaellen/super-claude-skill",
   "skills": "./.claude/skills/"

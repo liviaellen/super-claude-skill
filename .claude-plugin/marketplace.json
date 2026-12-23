@@ -3,6 +3,6 @@
   "owner": { "name": "liviaellen" },
   "description": "Marketplace for the super-claude plugin",
   "plugins": [
-    { "name": "super-claude", "source": "./", "description": "Unofficial Claude Code workflow skills inspired by Boris Cherny's thread" }
+    { "name": "super-claude", "source": "./", "description": "Claude Code workflow skills inspired by Boris Cherny's thread" }
   ]
 }

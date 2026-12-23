@@ -1,6 +1,6 @@
 # Super Claude Skill
 
-A practical, unofficial Claude Code workflow kit inspired by [Boris Cherny's thread on how he uses Claude Code](https://x.com/bcherny/status/2135821781680509089).
+A practical Claude Code workflow kit inspired by [Boris Cherny's thread on how he uses Claude Code](https://x.com/bcherny/status/2135821781680509089).
 
 **Make the outcome clear. Give the agent context. Verify the result. Repeat.**
 
