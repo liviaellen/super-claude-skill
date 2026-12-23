@@ -6,6 +6,17 @@ A practical, unofficial Claude Code workflow kit inspired by [Boris Cherny's thr
 
 This is a community implementation, not an official Anthropic product or a skill authored by Boris Cherny. It translates the ideas in his thread into reusable repo instructions.
 
+## Install as a Claude Code plugin
+
+Type these inside Claude Code:
+
+```text
+/plugin marketplace add liviaellen/super-claude-skill
+/plugin install super-claude@super-claude-skill
+```
+
+Plugin skills are namespaced, for example `/super-claude:super-claude` and `/super-claude:verify`. The plugin installs only the six skills. Use npx (below) to also copy the project templates.
+
 ## Quick start
 
 From your project's root:
