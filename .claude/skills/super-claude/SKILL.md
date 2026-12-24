@@ -19,6 +19,7 @@ description: Deliver a large, outcome-oriented coding task from a problem statem
 ## Prove the work
 - Apply the verify skill to test the changed behavior end to end.
 - Apply review-changes to inspect correctness, security and regressions; fix evidenced issues and retest.
+- For an unfamiliar or complex change, offer a diagram or interactive walkthrough (explain-system) that reviewers can open with the diff.
 - Record commands, test outcomes, changed files, and remaining risks. If full verification is unavailable, explain what is missing rather than claiming success.
 
 ## Return

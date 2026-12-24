@@ -8,10 +8,12 @@ description: Verify a code change or feature against real acceptance criteria us
 1. Read docs/VERIFICATION.md and any scoped repository instructions. Inspect manifests, CI workflows, test configuration and documented local services. Confirm which checks are safe and available.
 2. Define an acceptance matrix: requirement, expected observation, check to run, result. Include normal use, failure paths and relevant boundaries.
 3. Run the smallest relevant static checks and unit/integration tests first. Use repository-supported commands; capture commands, exit codes and meaningful output.
-4. If the feature has a UI, start the documented local or test service and exercise the affected flow using an available browser or simulator. Check loading, success, error and empty states as applicable. If it is an API, exercise real endpoints with safe fixtures and verify status and payload.
+4. Test end to end with whatever the project has: a browser (for example the Claude Chrome extension), a mobile simulator, or the service running in a Docker container. Start the documented local or test service and exercise the affected flow. Check loading, success, error and empty states as applicable. If it is an API, exercise real endpoints with safe fixtures and verify status and payload.
 5. For data or ML changes, verify schema, dataset split/leakage boundaries, reproducibility, behavior on representative fixtures and any defined quality metric. Avoid exporting private data.
 6. Fix failures caused by the change and rerun the affected checks. Diagnose unrelated or pre-existing failures separately; do not relax assertions simply to pass.
 7. Stop owned test processes and remove only temporary resources created during verification. Never run destructive tests against production.
+
+If a subsystem needs its own steps, suggest a scoped `verify` skill in that directory's `.claude/skills/`.
 
 ## Report
 | Check | Command or method | Outcome | Evidence |

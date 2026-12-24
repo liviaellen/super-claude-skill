@@ -1,66 +1,100 @@
-# Super Claude Skill
+<div align="center">
 
-A practical Claude Code workflow kit inspired by [Boris Cherny's thread on how he uses Claude Code](https://x.com/bcherny/status/2135821781680509089).
+# ⚡ Super Claude Skill
 
-**Make the outcome clear. Give the agent context. Verify the result. Repeat.**
+**Six Claude Code skills that turn Boris Cherny's 12 tips into a workflow you can install.**
 
-This is a community implementation, not an official Anthropic product or a skill authored by Boris Cherny. It translates the ideas in his thread into reusable repo instructions.
+[![npm](https://img.shields.io/npm/v/super-claude-skill?color=d97757)](https://www.npmjs.com/package/super-claude-skill)
+![node](https://img.shields.io/badge/node-%3E%3D18.17-339933?logo=node.js&logoColor=white)
+[![ko-fi](https://img.shields.io/badge/Buy_me_a_coffee-ko--fi-FF5E5B?logo=ko-fi&logoColor=white)](https://ko-fi.com/liviaellen)
 
-## Install as a Claude Code plugin
+```bash
+npx super-claude-skill
+```
 
-Type these inside Claude Code:
+</div>
+
+> Make the outcome clear. Give the agent context. Verify the result. Repeat.
+
+This is a community implementation inspired by [Boris Cherny's thread on how he uses Claude Code](https://x.com/bcherny/status/2135821781680509089). It is not an official Anthropic product or a skill written by Boris Cherny.
+
+```mermaid
+flowchart LR
+    A([🎯 Outcome]) --> B[/super-claude/]
+    B --> C[Build in slices]
+    C --> D[/verify/]
+    D --> E[/review-changes/]
+    E --> F([✅ Evidence])
+    D -. fails .-> C
+```
+
+## 🚀 Install
+
+| I want | Run |
+| --- | --- |
+| Skills and project templates | `npx super-claude-skill` |
+| A preview first | `npx super-claude-skill --dry-run` |
+| Skills for all my projects | `npx super-claude-skill --global` |
+| Just the skills, via [skills.sh](https://skills.sh) | `npx skills add liviaellen/super-claude-skill` |
+
+<details>
+<summary>Claude Code plugin, or a Python installer</summary>
+
+Inside Claude Code:
 
 ```text
 /plugin marketplace add liviaellen/super-claude-skill
 /plugin install super-claude@super-claude-skill
 ```
 
-Plugin skills are namespaced, for example `/super-claude:super-claude` and `/super-claude:verify`. The plugin installs only the six skills. Use npx (below) to also copy the project templates.
+Plugin skills are namespaced, for example `/super-claude:verify`. The plugin installs only the six skills.
 
-## Quick start
-
-Install the six skills with the [skills CLI](https://skills.sh) (add `-g` to install them for all your projects):
-
-```bash
-npx skills add liviaellen/super-claude-skill
-```
-
-To also copy the project templates, use the kit's own installer.
-
-From your project's root:
-
-```bash
-npx github:liviaellen/super-claude-skill --dry-run
-npx github:liviaellen/super-claude-skill
-```
-
-Add `--global` to install only the skills into `~/.claude/skills`. Requires Node 18.17 or newer.
-
-Or, from a clone of this repo, use the Python installer:
+From a clone of this repo:
 
 ```bash
 python3 scripts/install.py /absolute/path/to/your/repo --dry-run
 python3 scripts/install.py /absolute/path/to/your/repo
 ```
 
-The installer copies missing skill and document files only; it never overwrites your existing configuration. Review the installed principle templates and replace placeholders before relying on them. If you have your own `CLAUDE.md`, merge relevant guidance manually.
+</details>
 
-Open your repository in Claude Code and run:
+The installers never overwrite your existing files. Replace the placeholders in the templates before relying on them, and merge `CLAUDE.md` by hand if you already have one.
 
-```text
-/super-claude Improve checkout reliability and verify the end-to-end flow.
-```
-
-Or use a focused skill.
+## 🧰 The skills
 
 | Skill | Use it to |
 | --- | --- |
-| `/super-claude` | Drive a large, outcome-oriented task through discovery, implementation, review and evidence-based verification. |
-| `/verify` | Prove a change works using the project's actual test and runtime flows. |
-| `/maintain` | Find and address one bounded maintenance area using real evidence. |
-| `/review-changes` | Inspect changes for correctness, security, regressions and missing tests. |
-| `/optimize` | Profile a measurable bottleneck, improve it and verify the result. |
-| `/explain-system` | Explain a codebase or change using diagrams and grounded tradeoffs. |
+| `/super-claude` | Drive a large task from outcome to verified result. |
+| `/verify` | Prove a change works end to end. |
+| `/maintain` | Fix one bounded maintenance problem using real evidence. |
+| `/review-changes` | Check changes for bugs, security issues and missing tests. |
+| `/optimize` | Improve a measured number until it hits the target. |
+| `/explain-system` | Explain a codebase or change with diagrams. |
+
+## 💬 Prompt like you would brief a coworker
+
+```text
+/super-claude Fix the root causes of our flaky tests. Use CI data to find them. Be exhaustive.
+/optimize Get 90th percentile CI time under 5 minutes.
+/optimize Make the page load in under 500ms after clicking the blue button. Keep iterating until you hit it.
+```
+
+## 🗺️ Boris's 12 tips, mapped
+
+| # | Tip | In this kit |
+| --- | --- | --- |
+| 1 | Work in Projects, not terminal tabs | Give a Project an outcome with `/super-claude`. |
+| 2 | Run work in the cloud | Use an approved cloud environment for long runs, with test data. |
+| 3 | Use auto mode | Turn it on in Claude Code; `/permissions` adjusts what it blocks. |
+| 4 | Give Claude a way to check its work | `/verify` and `docs/VERIFICATION.md`. |
+| 5 | Automate maintenance with routines | Templates in `routines/`. |
+| 6 | Keep prompts high-level | The examples above. |
+| 7 | Connect your tools and MCPs | `docs/TOOLS.md`, least access needed. |
+| 8 | Write down principles and threat models | `docs/PRODUCT.md`, `DESIGN.md`, `SECURITY.md`. |
+| 9 | Automate code review and stewarding | `/review-changes`, `/code-review`, `routines/pr-steward.md`. |
+| 10 | Let Claude optimize | `/optimize` with a target and baseline. |
+| 11 | Ask for videos and interactive explainers | `/explain-system`. |
+| 12 | Ask for things that seem too hard | Hand over outcomes, and retry when models improve. |
 
 ## Set up project context
 
@@ -72,23 +106,6 @@ Edit these files with your team:
 - `docs/VERIFICATION.md` — exact test commands, local services, fixtures, and end-to-end checks.
 
 For a monorepo, put a stack-specific `verify/SKILL.md` inside a subsystem's own `.claude/skills/` directory when needed. Start a session in that subsystem to discover its scoped skills.
-
-## How this maps to Boris's 12 tips
-
-| Practice | How to apply it here |
-| --- | --- |
-| Projects instead of tab juggling | Give `/super-claude` an outcome in a Claude Code Project; use the skills as needed. |
-| Cloud-first | Use an approved cloud environment for long-running work; document setup and use test data. |
-| Auto mode | Configure mode and permissions in Claude Code separately. Keep sensitive actions protected. |
-| Verification | Use `/verify` and document actual checks. |
-| Routines | Schedule the reviewed prompts in `routines/` using your own approved scheduling tools. |
-| Outcome prompts | State the goal, acceptance criteria, constraints and when human input is needed. |
-| MCP context | Connect approved tools with the minimum access needed; see `docs/TOOLS.md`. |
-| Team principles | Customize PRODUCT, DESIGN and SECURITY. |
-| PR workflow | Use `/review-changes` and your normal branch protection / approval process. |
-| Optimization | Use `/optimize` with a measurable target and baseline. |
-| Explanations | Use `/explain-system` to create an evidence-grounded technical walkthrough. |
-| Harder tasks | Hand off outcomes, not tiny commands; retain checkpoints for irreversible decisions. |
 
 ## Routines
 
@@ -119,3 +136,15 @@ This checks the skill directory structure, frontmatter, required files and insta
 ## Attribution
 
 Workflow inspiration: Boris Cherny, creator of Claude Code, [thread on how he uses Claude Code](https://x.com/bcherny/status/2135821781680509089). The prompts, skills and templates here are independently written.
+
+---
+
+<div align="center">
+
+### ☕ Buy me a coffee
+
+If this kit saved you some time, I'd love a coffee.
+
+[![Buy me a coffee on Ko-fi](https://img.shields.io/badge/Buy_me_a_coffee-ko--fi-FF5E5B?style=for-the-badge&logo=ko-fi&logoColor=white)](https://ko-fi.com/liviaellen)
+
+</div>

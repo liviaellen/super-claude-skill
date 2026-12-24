@@ -10,6 +10,6 @@ description: Improve a measurable performance, latency, resource or CI metric wh
 - Profile to find bottlenecks. Prioritize interventions supported by data, not intuition alone.
 - Make one coherent improvement at a time; preserve correctness, accessibility, security and compatibility.
 - Repeat measurements using the same workload and run regression verification.
-- Compare before and after with absolute and relative change. Distinguish measured improvement from noisy or inconclusive results. Stop at the budget or target; report remaining bottlenecks.
+- Compare before and after with absolute and relative change. Distinguish measured improvement from noisy or inconclusive results. Keep iterating until the target is met or the budget runs out; report remaining bottlenecks.
 
 Do not change production configuration or collect sensitive telemetry without explicit authorization.

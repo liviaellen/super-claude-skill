@@ -5,6 +5,7 @@ description: Review a working tree, commit or pull request for actionable correc
 
 # Review changes
 
+- If the built-in `/code-review` command is available, suggest it too (`/code-review low` for a quick, cheap pass, `medium` for more depth).
 - Establish the diff range and user intent. Check repository principles and relevant test expectations.
 - Inspect changed code and surrounding callers, data contracts, failure paths, auth boundaries and concurrent behavior as applicable.
 - Prioritize concrete regressions, exploitable flaws, data loss and broken assumptions. Avoid speculative or purely stylistic issues.
