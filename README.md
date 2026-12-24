@@ -16,7 +16,7 @@ npx super-claude-skill
 
 > Make the outcome clear. Give the agent context. Verify the result. Repeat.
 
-This is a community implementation inspired by [Boris Cherny's thread on how he uses Claude Code](https://x.com/bcherny/status/2135821781680509089). It is not an official Anthropic product or a skill written by Boris Cherny.
+This is a community implementation inspired by [Boris Cherny's thread on how he uses Claude Code](https://x.com/bcherny/status/2135821781680509089). **It is not affiliated with Anthropic or Claude Code**, and it is not a skill written by Boris Cherny.
 
 ```mermaid
 flowchart LR

@@ -2,11 +2,25 @@
 """Check kit structure and exercise the safe installer in a temporary directory."""
 from pathlib import Path
 import re
+import subprocess
 import tempfile
 from install import install
 
 ROOT = Path(__file__).resolve().parents[1]
 EXPECTED = {"super-claude", "verify", "maintain", "review-changes", "optimize", "explain-system"}
+
+def check_cli():
+    """Run the npx installer for real: install, preview and re-run."""
+    def run(*args):
+        return subprocess.run(["node", str(ROOT / "bin/cli.js"), *args], check=True, capture_output=True, text=True).stdout
+    with tempfile.TemporaryDirectory() as temp:
+        target = Path(temp)
+        assert "Nothing was written" in run(temp, "--dry-run") and not (target / ".claude").exists()
+        out = run(temp)
+        assert "Welcome to Super Claude Skill" in out and "not affiliated with Anthropic" in out
+        assert all(f"/{name}" in out for name in EXPECTED), "A skill is missing from the welcome screen"
+        assert all((target / f".claude/skills/{name}/SKILL.md").is_file() for name in EXPECTED)
+        assert "Added 0 files" in run(temp)
 
 def main():
     skills = {p.parent.name: p for p in ROOT.glob(".claude/skills/*/SKILL.md")}
@@ -32,6 +46,7 @@ def main():
         (target / ".claude").symlink_to(outside, target_is_directory=True)
         install(target)
         assert not list(Path(outside).iterdir()), "Installer followed a symlink"
-    print(f"PASS: {len(skills)} skills, required templates, dry-run, no-overwrite and symlink tests.")
+    check_cli()
+    print(f"PASS: {len(skills)} skills, required templates, dry-run, no-overwrite and symlink tests, npx installer.")
 if __name__ == "__main__":
     main()
