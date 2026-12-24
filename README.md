@@ -2,7 +2,9 @@
 
 # ⚡ Super Claude Skill
 
-**Six Claude Code skills that turn Boris Cherny's 12 tips into a workflow you can install.**
+**Use Claude Code like its creator.**
+
+Six Claude Code skills that turn Boris Cherny's 12 tips into a workflow you can install.
 
 [![npm](https://img.shields.io/npm/v/super-claude-skill?color=d97757)](https://www.npmjs.com/package/super-claude-skill)
 ![node](https://img.shields.io/badge/node-%3E%3D18.17-339933?logo=node.js&logoColor=white)
