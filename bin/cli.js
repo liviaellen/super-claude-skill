@@ -45,17 +45,48 @@ const blocked = (rel) => {
   });
 };
 
+// Colour only for a real terminal.
+const tty = process.stdout.isTTY && !process.env.NO_COLOR;
+const paint = (code) => (s) => (tty ? `\x1b[${code}m${s}\x1b[0m` : s);
+const bold = paint(1), dim = paint(2), green = paint(32), yellow = paint(33), cyan = paint(36);
+
+const welcome = () => console.log(`
+  ${bold("⚡ Welcome to Super Claude Skill")}
+  ${dim("by Livia Ellen · inspired by Boris Cherny's Claude Code thread")}
+
+  ${dryRun ? "Previewing" : "Installing into"} ${bold(target)}
+`);
+
+const nextSteps = () => console.log(`
+  ${bold("Try these in Claude Code")}${global_ ? "" : dim("  (open it in the folder above)")}
+
+    ${cyan("/super-claude")} Add password reset and verify the whole flow
+    ${cyan("/verify")} Prove the last change works end to end
+    ${cyan("/review-changes")} Check my diff for bugs and security issues
+    ${cyan("/optimize")} Get CI under 5 minutes. Keep going until it does
+    ${cyan("/explain-system")} Show me how a request flows through this app
+    ${cyan("/maintain")} Find our flaky tests and fix the root cause
+${global_ ? "" : `
+  Next: fill in the placeholders in docs/VERIFICATION.md so /verify knows your commands.
+`}
+  ${dim("Enjoying it? Buy me a coffee:")} https://ko-fi.com/liviaellen
+`);
+
 try {
   if (!fs.statSync(target).isDirectory()) throw new Error("Target must be a directory");
+  welcome();
+  if (!global_ && !lstat(path.join(target, ".git"))) {
+    console.log(yellow("  Note: this folder is not a git repository root. Is it the project you meant?\n"));
+  }
   let copied = 0;
   let skipped = 0;
   for (const rel of files) {
     if (blocked(rel)) {
-      console.log(`SKIP ${rel} (existing or unsafe path)`);
+      console.log(dim(`  - kept yours: ${rel}`));
       skipped++;
       continue;
     }
-    console.log(`${dryRun ? "WOULD COPY" : "COPY"} ${rel}`);
+    console.log(`  ${green(dryRun ? "○" : "✓")} ${rel}`);
     if (!dryRun) {
       const dest = path.join(target, rel);
       fs.mkdirSync(path.dirname(dest), { recursive: true });
@@ -63,7 +94,9 @@ try {
     }
     copied++;
   }
-  console.log(`${dryRun ? "Would copy" : "Copied"} ${copied}; skipped ${skipped}. Target: ${target}`);
+  console.log(`\n  ${bold(`${dryRun ? "Would add" : "Added"} ${copied} files`)}${skipped ? `, kept ${skipped} of yours` : ""}.`);
+  if (dryRun) console.log(dim("  Nothing was written. Run again without --dry-run to install."));
+  else nextSteps();
 } catch (error) {
   console.error(`Error: ${error.message}`);
   process.exit(1);
