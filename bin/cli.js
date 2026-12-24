@@ -20,8 +20,8 @@ const flags = args.filter((a) => a.startsWith("-"));
 const dirs = args.filter((a) => !a.startsWith("-"));
 const unknown = flags.filter((f) => f !== "--dry-run" && f !== "--global");
 const dryRun = flags.includes("--dry-run");
-const global_ = flags.includes("--global");
-if (unknown.length || dirs.length > 1 || (global_ && dirs.length)) {
+const isGlobal = flags.includes("--global");
+if (unknown.length || dirs.length > 1 || (isGlobal && dirs.length)) {
   console.error(USAGE);
   process.exit(1);
 }
@@ -32,8 +32,8 @@ const list = (dir) =>
     .filter((f) => f.endsWith(".md"))
     .sort();
 const skills = list(path.join(".claude", "skills"));
-const files = global_ ? skills : [...skills, ...list("docs"), ...list("routines"), "CLAUDE.md"];
-const target = global_ ? os.homedir() : path.resolve(dirs[0] || ".");
+const files = isGlobal ? skills : [...skills, ...list("docs"), ...list("routines"), "CLAUDE.md"];
+const target = isGlobal ? os.homedir() : path.resolve(dirs[0] || ".");
 
 const lstat = (p) => fs.lstatSync(p, { throwIfNoEntry: false });
 // Skip existing files, and never write through a symlinked or non-directory parent.
@@ -109,8 +109,11 @@ const EXAMPLES = [
     "Trace authentication, draw an", "architecture diagram and explain design tradeoffs."],
 ];
 
+// Keep the suggested command pasteable when the path has spaces or quotes.
+const quote = (p) => (/^[\w./-]+$/.test(p) ? p : `'${p.replaceAll("'", `'\\''`)}'`);
+
 const nextSteps = () => {
-  const cd = global_ ? "cd your-project" : target === process.cwd() ? "" : `cd ${target}`;
+  const cd = isGlobal ? "cd your-project" : target === process.cwd() ? "" : `cd ${quote(target)}`;
   heading("Start here");
   console.log(`    ${dim("1.")} ${cd ? `${green(cd)}\n    ${dim("2.")} ` : ""}${green("claude")}
     ${dim(cd ? "3." : "2.")} type ${cyan("/super-claude")} and say what you want done`);
@@ -121,7 +124,7 @@ const nextSteps = () => {
     console.log(`    ${blue(">")} ${dim(`${name} ${first}`)}\n    ${blue(">")} ${dim(rest)}\n`);
   }
   heading("Next");
-  if (!global_) console.log("    Tip: fill in docs/VERIFICATION.md so /verify knows your test commands.\n");
+  if (!isGlobal) console.log("    Tip: fill in docs/VERIFICATION.md so /verify knows your test commands.\n");
   console.log(`    ${dim("Ideas or fixes? Contribute on GitHub:")} https://github.com/liviaellen/super-claude-skill`);
   console.log(`    ${dim("Inspired by Boris Cherny's 12 Claude Code tips.")}\n`);
 };
@@ -129,35 +132,32 @@ const nextSteps = () => {
 try {
   if (!fs.statSync(target).isDirectory()) throw new Error("Target must be a directory");
   welcome();
-  if (!global_ && !lstat(path.join(target, ".git"))) {
+  if (!isGlobal && !lstat(path.join(target, ".git"))) {
     console.log(yellow("  Note: this folder is not a git repository root. Is it the project you meant?\n"));
   }
-  const added = [];
-  let copied = 0;
-  let skipped = 0;
-  for (const rel of files) {
-    if (blocked(rel)) {
-      if (dryRun) console.log(dim(`  - kept yours: ${rel}`));
-      skipped++;
-      continue;
+  const missing = files.filter((rel) => !blocked(rel));
+  const skipped = files.length - missing.length;
+  if (dryRun) {
+    for (const rel of files) {
+      console.log(missing.includes(rel) ? `  ${green("○")} ${rel}` : dim(`  - kept yours: ${rel}`));
     }
-    if (dryRun) console.log(`  ${green("○")} ${rel}`);
-    else added.push(rel);
-    if (!dryRun) {
+  } else {
+    for (const rel of missing) {
       const dest = path.join(target, rel);
       fs.mkdirSync(path.dirname(dest), { recursive: true });
       fs.copyFileSync(path.join(ROOT, rel), dest, fs.constants.COPYFILE_EXCL);
     }
-    copied++;
+    for (const [prefix, label] of [
+      [".claude", "skills in .claude/skills/"],
+      ["docs", "project notes in docs/"],
+      ["routines", "routine prompts in routines/"],
+    ]) {
+      const n = missing.filter((rel) => rel.startsWith(prefix)).length;
+      if (n) console.log(`  ${green("✓")} ${n} ${label}`);
+    }
+    if (missing.includes("CLAUDE.md")) console.log(`  ${green("✓")} CLAUDE.md`);
   }
-  const count = (test) => added.filter(test).length;
-  for (const [n, label] of [
-    [count((f) => f.startsWith(".claude")), "skills in .claude/skills/"],
-    [count((f) => f.startsWith("docs")), "project notes in docs/"],
-    [count((f) => f.startsWith("routines")), "routine prompts in routines/"],
-    [count((f) => f === "CLAUDE.md"), "CLAUDE.md"],
-  ]) if (n) console.log(`  ${green("✓")} ${label === "CLAUDE.md" ? label : `${n} ${label}`}`);
-  console.log(`\n  ${bold(`${dryRun ? "Would add" : "Added"} ${copied} files`)}${skipped ? `, kept ${skipped} of yours` : ""}.`);
+  console.log(`\n  ${bold(`${dryRun ? "Would add" : "Added"} ${missing.length} files`)}${skipped ? `, kept ${skipped} of yours` : ""}.`);
   if (dryRun) console.log(dim("  Nothing was written. Run again without --dry-run to install."));
   else nextSteps();
 } catch (error) {
