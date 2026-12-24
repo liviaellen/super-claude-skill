@@ -19,6 +19,14 @@ Plugin skills are namespaced, for example `/super-claude:super-claude` and `/sup
 
 ## Quick start
 
+Install the six skills with the [skills CLI](https://skills.sh) (add `-g` to install them for all your projects):
+
+```bash
+npx skills add liviaellen/super-claude-skill
+```
+
+To also copy the project templates, use the kit's own installer.
+
 From your project's root:
 
 ```bash
