@@ -61,7 +61,7 @@ python3 scripts/install.py /absolute/path/to/your/repo
 </details>
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/liviaellen/super-claude-skill/main/assets/install.png" alt="Terminal output of npx super-claude-skill: welcome banner, 18 files added, next steps" width="720">
+  <img src="https://raw.githubusercontent.com/liviaellen/super-claude-skill/main/assets/install.png" alt="Terminal output of npx super-claude-skill: welcome banner, 18 files added, next steps and the six skills" width="720">
 </p>
 
 The installers never overwrite your existing files. Replace the placeholders in the templates before relying on them, and merge `CLAUDE.md` by hand if you already have one.
