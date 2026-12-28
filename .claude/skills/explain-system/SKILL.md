@@ -11,5 +11,6 @@ description: Build a grounded technical explanation of an unfamiliar codebase, a
 - Prefer a concise Mermaid flowchart or sequence diagram when it makes the relationships clearer; verify node labels against code. Include file and symbol references.
 - Cover one happy path, a relevant edge case, tradeoffs and open questions. Avoid unsupported claims.
 - If the user requests an interactive artifact or explanatory video and suitable capability is available, create it; otherwise provide a self-contained diagram and narration outline.
+- When the system spans several components, close your reply with one line offering an interactive version: an artifact, HTML page or video, whichever you can create in this session.
 
 Never include secrets or disclose sensitive internal data in shareable artifacts.
