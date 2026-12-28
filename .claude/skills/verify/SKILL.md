@@ -12,6 +12,7 @@ description: Verify a code change or feature against real acceptance criteria us
 5. For data or ML changes, verify schema, dataset split/leakage boundaries, reproducibility, behavior on representative fixtures and any defined quality metric. Avoid exporting private data.
 6. Fix failures caused by the change and rerun the affected checks. Diagnose unrelated or pre-existing failures separately; do not relax assertions simply to pass.
 7. Stop owned test processes and remove only temporary resources created during verification. Never run destructive tests against production.
+8. If `docs/VERIFICATION.md` didn't already cover how to build, start or test the project, save what worked there so the next session can start from it. Create the file if it's missing, with a section per package in a monorepo. Record only commands that ran successfully, never secrets. Change what people wrote only when it steered this run wrong, and name the file in your report. Leave this edit uncommitted and out of any pull request unless the user asks to include it.
 
 If a subsystem needs its own steps, suggest a scoped `verify` skill in that directory's `.claude/skills/`.
 
