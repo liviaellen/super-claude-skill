@@ -66,6 +66,17 @@ python3 scripts/install.py /absolute/path/to/your/repo
 
 The installers never overwrite your existing files. Replace the placeholders in the templates before relying on them, and merge `CLAUDE.md` by hand if you already have one.
 
+## 📝 What's changed
+
+### Unreleased (not on npm yet)
+
+- `/verify` saves the build, start and test commands that worked to `docs/VERIFICATION.md`, and leaves that edit uncommitted unless you ask to include it.
+- `/explain-system` offers an interactive version when a system spans several components.
+- `/optimize` keeps every CI test on its current trigger unless you approve a change.
+- Added a QA workflow, an MIT license and a contributors list.
+
+Thanks to Khoa Tran for the skill improvements.
+
 ## 🧰 The skills
 
 | Skill | Use it to |
