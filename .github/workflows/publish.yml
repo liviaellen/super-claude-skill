@@ -1,0 +1,33 @@
+name: Publish
+
+# Publishes to npm when main has a version that npm doesn't have yet.
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency:
+  group: publish
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+      - name: Publish if the version is new
+        run: |
+          pkg=$(node -p 'const p = require("./package.json"); `${p.name}@${p.version}`')
+          if [ -n "$(npm view "$pkg" version)" ]; then
+            echo "$pkg is already on npm, nothing to publish"
+          else
+            npm publish
+          fi
