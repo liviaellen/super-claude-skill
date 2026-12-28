@@ -1,6 +1,6 @@
 {
   "name": "super-claude-skill",
-  "version": "0.1.5",
+  "version": "0.1.6",
   "license": "MIT",
   "description": "Claude Code workflow skills inspired by Boris Cherny's thread",
   "bin": { "super-claude-skill": "bin/cli.js" },

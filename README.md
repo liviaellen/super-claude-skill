@@ -68,7 +68,7 @@ The installers never overwrite your existing files. Replace the placeholders in 
 
 ## 📝 What's changed
 
-### Unreleased (not on npm yet)
+### 0.1.6
 
 - `/verify` saves the build, start and test commands that worked to `docs/VERIFICATION.md`, and leaves that edit uncommitted unless you ask to include it.
 - `/explain-system` offers an interactive version when a system spans several components.
